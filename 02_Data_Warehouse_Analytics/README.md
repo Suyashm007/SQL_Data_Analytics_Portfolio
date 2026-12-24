@@ -2,7 +2,7 @@
 
 A SQL-based data analytics project focused on exploring a data warehouse, performing Exploratory Data Analysis (EDA), and generating meaningful business insights through analytical SQL queries.
 
-The project primarily uses **PostgreSQL** for database exploration and business analysis. Additional query versions for MySQL and Microsoft SQL Server are included to make the project accessible to users working with different database platforms.
+The project primarily uses **PostgreSQL** for database exploration and business analysis. Alternative SQL implementations for MySQL and Microsoft SQL Server are also included to make the project accessible to users working with different database platforms.
 
 ---
 
@@ -10,10 +10,11 @@ The project primarily uses **PostgreSQL** for database exploration and business 
 
 The objective of this project is to analyze sales, products, customers, and business performance using structured data warehouse tables.
 
-The repository is organized into two main sections:
+The repository is organized into three main sections:
 
-1. **Exploratory Data Analysis (EDA):** Exploring the database, understanding its structure, identifying patterns, and analyzing key business metrics.
-2. **SQL Projects:** Performing detailed business analysis using SQL queries to evaluate sales performance, customer behaviour, product performance, and business trends.
+1. **Database Setup:** SQL scripts to create the database structure, tables, load the dataset, and create reporting views.
+2. **Exploratory Data Analysis (EDA):** Exploring the database, understanding its structure, identifying patterns, and analyzing key business metrics.
+3. **SQL Projects:** Performing detailed business analysis using SQL queries to evaluate sales performance, customer behaviour, product performance, and business trends.
 
 ---
 
@@ -22,13 +23,21 @@ The repository is organized into two main sections:
 ```text
 Data_Warehouse_Analytics/
 │
+├── Database/
+│   ├── PostgreSQL/
+│   │   └── Database.sql
+│   ├── MySQL/
+│   │   └── Database.sql
+│   └── Microsoft_SQL_Server/
+│       └── Database.sql
+│
 ├── EDA/
 │   ├── PostgreSQL/
 │   ├── MySQL/
 │   ├── Microsoft_SQL_Server/
 │   └── README.md
 │
-├── SQL_Projects/
+├── ANALYSIS/
 │   ├── PostgreSQL/
 │   ├── MySQL/
 │   ├── Microsoft_SQL_Server/
@@ -39,7 +48,35 @@ Data_Warehouse_Analytics/
 
 ---
 
-## 1. Exploratory Data Analysis (EDA)
+## 1. Database Setup
+
+The Database section contains complete SQL setup scripts for three database platforms.
+
+Each `Database.sql` file includes:
+
+- Database and schema creation.
+- Creation of three data warehouse tables:
+  - `gold.customers_dim`
+  - `gold.products_dim`
+  - `gold.sales_fact`
+- Loading of the original dataset into the respective tables.
+- Creation of two analytical reporting views:
+  - `gold.customer_analysis_report`
+  - `gold.product_performance_report`
+
+### Database Platforms
+
+| Database | Script |
+|---|---|
+| PostgreSQL | `Database/PostgreSQL/Database.sql` |
+| MySQL | `Database/MySQL/Database.sql` |
+| Microsoft SQL Server | `Database/Microsoft_SQL_Server/Database.sql` |
+
+**Note:** PostgreSQL is the primary implementation used in this project. MySQL and Microsoft SQL Server scripts are alternative dialect adaptations and are not the primary development or testing environments.
+
+---
+
+## 2. Exploratory Data Analysis (EDA)
 
 The EDA section focuses on understanding the data warehouse and exploring business performance through SQL queries.
 
@@ -54,7 +91,7 @@ The EDA section focuses on understanding the data warehouse and exploring busine
 
 ---
 
-## 2. SQL Analytics Projects
+## 3. SQL Analytics Projects
 
 This section contains analytical SQL projects designed to answer business questions and evaluate different aspects of business performance.
 
@@ -75,7 +112,7 @@ This section contains analytical SQL projects designed to answer business questi
 
 ---
 
-## 3. Database Platforms
+## 4. Database Platforms
 
 **Primary Database: PostgreSQL**
 
@@ -86,14 +123,14 @@ For additional accessibility, alternative SQL versions are also provided:
 | Database | Purpose |
 |---|---|
 | PostgreSQL | Primary development and analysis platform. |
-| MySQL | Alternative SQL version for MySQL users. |
-| Microsoft SQL Server | Alternative SQL version for SQL Server users. |
+| MySQL | Alternative SQL implementation. |
+| Microsoft SQL Server | Alternative SQL implementation. |
 
 **Note:** PostgreSQL is the platform primarily used for this project. MySQL and Microsoft SQL Server scripts are included as alternative implementations for users who prefer those database systems. They are not the primary development or testing environments for this project.
 
 ---
 
-## 4. SQL Concepts & Techniques
+## 5. SQL Concepts & Techniques
 
 The project demonstrates the practical application of various SQL concepts.
 
@@ -124,7 +161,7 @@ The project demonstrates the practical application of various SQL concepts.
 
 ---
 
-## 5. Tools & Technologies
+## 6. Tools & Technologies
 
 - **PostgreSQL:** Primary database management system.
 - **MySQL:** Alternative query compatibility.
@@ -133,7 +170,7 @@ The project demonstrates the practical application of various SQL concepts.
 
 ---
 
-## 6. Project Objectives & Learning Outcomes
+## 7. Project Objectives & Learning Outcomes
 
 - Develop practical SQL skills through business-oriented analytical scenarios.
 - Explore and understand structured data warehouse datasets.
@@ -145,16 +182,18 @@ The project demonstrates the practical application of various SQL concepts.
 
 ---
 
-## 7. How to Use This Repository
+## 8. How to Use This Repository
 
 1. Clone or download the repository.
-2. Navigate to the EDA or SQL Projects folder.
+2. Navigate to the `Database` folder.
 3. Select your preferred database platform.
-4. Open the relevant SQL scripts in your SQL editor.
-5. Connect to a database containing the required data warehouse tables.
-6. Execute the queries and explore the results.
+4. Open and execute the corresponding `Database.sql` script to create the database structure, load the data, and generate the reporting views.
+5. Navigate to the `EDA` or `ANALYSIS` folder.
+6. Select your preferred database platform.
+7. Open the relevant SQL scripts in your SQL editor.
+8. Connect to the database created during the setup process and execute the queries.
 
-**Note:** The queries depend on the underlying data warehouse schema and its tables. Ensure the required database and datasets are available before executing the scripts.
+**Note:** Run the database setup script only once in a fresh database. The analytical queries depend on the tables and views created during the setup process.
 
 ---
 
@@ -163,4 +202,3 @@ The project demonstrates the practical application of various SQL concepts.
 Data Warehouse Analytics is a practical SQL portfolio project demonstrating the application of SQL in data exploration, business analysis, and performance reporting.
 
 With PostgreSQL as the primary development platform and alternative query versions for MySQL and Microsoft SQL Server, the project aims to make analytical SQL scripts accessible to users across different database environments.
-
